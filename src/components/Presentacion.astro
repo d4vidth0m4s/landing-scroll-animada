@@ -1,0 +1,45 @@
+<section class="presentation" id="presentacion" aria-labelledby="presentation-title" data-tone="wine">
+	<div class="presentation__layout">
+		<div class="presentation__copy">
+			<p class="presentation__eyebrow reveal">HOLA KARITO QUEIRO RECORDATE QUE ERES LO MEJOR QUE ME HA PASADO, Y QUE SEGUIMOS CONSTRULLENDO</p>
+			<h2 class="presentation__title reveal" id="presentation-title">Una historia<br />que sigue <em>creciendo</em></h2>
+			<p class="presentation__body reveal">Nos conocimos, nos elegimos y, casi sin darnos cuenta, empezamos a vivir toda una aventura juntos...</p>
+
+		</div>
+		<div class="presentation__collage" aria-label="Fotografías de la pareja">
+			<figure class="presentation__photo presentation__photo--one reveal" data-parallax-frame>
+				<img src="/recuerdo_1.webp" alt="Pareja celebrando al aire libre" loading="lazy" />
+			</figure>
+			<figure class="presentation__photo presentation__photo--two reveal" data-parallax-frame>
+				<img src="/recuerdo_2.webp" alt="Un abrazo durante una celebración" loading="lazy" />
+			</figure>
+			<div class="presentation__doodle presentation__doodle--heart" aria-hidden="true">♡</div>
+			<div class="presentation__doodle presentation__doodle--note" aria-hidden="true">y juntos<br />es mejor</div>
+		</div>
+	</div>
+	<svg class="torn-divider" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+		<path fill="var(--cream)" d="M0 39 27 46 54 36 80 43 109 28 137 35 164 33 188 48 219 38 246 53 278 41 307 45 335 31 361 39 393 34 416 26 445 37 470 54 501 44 529 50 556 36 586 43 610 30 638 39 668 47 696 32 722 44 753 37 781 52 812 40 841 48 869 34 896 40 926 29 951 42 977 48 1007 34 1034 40 1061 29 1090 39 1117 33 1145 49 1171 39 1200 45 1228 31 1255 40 1282 27 1310 38 1339 34 1364 48 1394 37 1418 44 1440 34V100H0Z" />
+	</svg>
+</section>
+
+<style>
+	.presentation { position: relative; overflow: hidden; padding: clamp(86px, 12vw, 170px) clamp(22px, 7vw, 110px); background: var(--wine); color: var(--cream); }
+	.presentation::before { content: ""; position: absolute; top: -115px; left: -90px; width: 270px; height: 270px; border: 1px solid rgba(246, 239, 225, .16); border-radius: 50%; box-shadow: 0 0 0 25px rgba(246, 239, 225, .025), 0 0 0 54px rgba(246, 239, 225, .025); }
+	.presentation__layout { position: relative; display: grid; grid-template-columns: 1fr; gap: 38px; width: min(100%, 1200px); margin: 0 auto; align-items: center; }
+	.presentation__copy { position: relative; z-index: 2; }
+	.presentation__eyebrow { margin: 0 0 20px; color: var(--cream-muted); font: 500 10px var(--sans); letter-spacing: .2em; }
+	.presentation__title { margin: 0; font: 400 clamp(52px, 14vw, 110px)/.9 var(--script); letter-spacing: -.035em; }
+	.presentation__title em { color: var(--blush); font-weight: 400; }
+	.presentation__body { max-width: 440px; margin: 28px 0 0; color: var(--cream-muted); font: 400 15px/1.9 var(--sans); }
+	.presentation__signature { margin: 29px 0 0; color: var(--cream-muted); font: 400 12px var(--sans); letter-spacing: .08em; }
+	.presentation__signature span { display: block; margin-top: 8px; color: var(--cream); font: 400 31px var(--script); letter-spacing: 0; }
+	.presentation__collage { position: relative; width: min(100%, 560px); height: clamp(440px, 124vw, 620px); margin: 0 auto; }
+	.presentation__photo { position: absolute; margin: 0; padding: 0; background: transparent; box-shadow: none; }
+	.presentation__photo img { display: block; width: 100%; height: 100%; object-fit: contain; filter: grayscale(1) contrast(1.05); }
+	.presentation__photo--one { z-index: 1; top: 3%; left: 2%; width: 65%;  }
+	.presentation__photo--two { z-index: 2; right: 2%; bottom: 2%; width: 52%;  }
+	.presentation__doodle { position: absolute; z-index: 3; color: var(--cream); font-family: var(--script); }
+	.presentation__doodle--heart { right: 4%; top: 8%; font-size: 72px; transform: rotate(13deg); }
+	.presentation__doodle--note { bottom: 14%; left: -40%; font-size: 27px; line-height: .9; transform: rotate(-12deg); }
+	@media (min-width: 820px) { .presentation__layout { grid-template-columns: .9fr 1.1fr; gap: 6vw; } .presentation__collage { height: min(49vw, 650px); } .presentation__photo--one { left: 7%; } .presentation__photo--two { right: 5%; } }
+</style>

@@ -1,0 +1,11 @@
+# Normalize source files across Windows, macOS, and Linux.
+* text=auto eol=lf
+
+# Keep media assets byte-for-byte intact.
+*.gif binary
+*.ico binary
+*.jpeg binary
+*.jpg binary
+*.mp3 binary
+*.png binary
+*.webp binary

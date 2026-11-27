@@ -1,0 +1,150 @@
+<section
+	class="start-screen"
+	data-start-screen
+	role="dialog"
+	aria-modal="true"
+	aria-labelledby="start-screen-title"
+>
+	<div class="start-screen__ornament start-screen__ornament--top" aria-hidden="true"></div>
+	<div class="start-screen__ornament start-screen__ornament--bottom" aria-hidden="true"></div>
+
+	<div class="start-screen__content">
+
+		<button class="start-screen__button" type="button" data-start-button>
+			<span>comencemos</span>
+			<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+				<path d="M5 12h14m-6-6 6 6-6 6" />
+			</svg>
+		</button>
+
+	</div>
+</section>
+
+<script>
+	const startScreen = document.querySelector<HTMLElement>("[data-start-screen]");
+	const startButton = startScreen?.querySelector<HTMLButtonElement>("[data-start-button]");
+
+	startButton?.addEventListener("click", () => {
+		if (!startScreen || startButton.disabled) return;
+		startButton.disabled = true;
+
+		const invitation = document.querySelector<HTMLElement>("#invitation-content");
+		const piano = document.querySelector<HTMLAudioElement>("#background-piano");
+		if (piano) {
+			piano.muted = false;
+			piano.volume = 0.35;
+			piano.play().catch(() => {
+				// El control fijo permite reintentar si el navegador rechaza el audio.
+			});
+		}
+
+		invitation?.removeAttribute("inert");
+		invitation?.removeAttribute("aria-hidden");
+		document.documentElement.classList.remove("intro-locked");
+		history.scrollRestoration = "auto";
+		startScreen.classList.add("is-leaving");
+		startScreen.setAttribute("aria-hidden", "true");
+		window.requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
+
+		window.setTimeout(() => {
+			startScreen.hidden = true;
+		}, 850);
+	});
+</script>
+
+<style>
+	:global(html.intro-locked),
+	:global(html.intro-locked body) {
+		overflow: hidden;
+	}
+
+	.start-screen {
+		position: fixed;
+		z-index: 1000;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		min-height: 100svh;
+		padding: clamp(1.25rem, 4vw, 3rem);
+		overflow: hidden;
+		background: var(--cream);
+		color: var(--wine-deep);
+		text-align: center;
+		transition: opacity 800ms ease, transform 800ms cubic-bezier(.22, 1, .36, 1), visibility 800ms ease;
+	}
+
+	.start-screen[hidden] { display: none; }
+	.start-screen.is-leaving { opacity: 0; visibility: hidden; transform: translateY(-1.25rem); pointer-events: none; }
+
+	.start-screen__content {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: min(100%, 720px);
+		padding: clamp(2rem, 7vh, 5.5rem) 1rem;
+	}
+
+	.start-screen__ornament {
+		position: absolute;
+		width: min(68vw, 680px);
+		aspect-ratio: 1;
+		border: 1px solid rgba(133, 0, 0, .12);
+		border-radius: 50%;
+		box-shadow: 0 0 0 24px rgba(133, 0, 0, .025), 0 0 0 58px rgba(133, 0, 0, .02);
+		pointer-events: none;
+	}
+	.start-screen__ornament--top { top: -48%; left: -34%; }
+	.start-screen__ornament--bottom { right: -34%; bottom: -54%; }
+
+	.start-screen__eyebrow,
+	.start-screen__kicker,
+	.start-screen__note {
+		margin: 0;
+		font-family: var(--sans);
+		font-size: .65rem;
+		font-weight: 600;
+		letter-spacing: .22em;
+	}
+	.start-screen__eyebrow { color: var(--wine); }
+	.start-screen__eyebrow span { padding: 0 .3em; color: var(--rose); }
+	.start-screen__heart { width: clamp(38px, 5vw, 54px); margin: clamp(1.5rem, 4vh, 2.5rem) 0 1rem; fill: none; stroke: var(--wine); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.3; }
+	.start-screen__kicker { color: var(--rose); }
+	.start-screen h1 { margin: .8rem 0 0; font: 500 clamp(3.5rem, 10vw, 7rem)/.82 var(--script); letter-spacing: -.035em; }
+	.start-screen h1 em { color: var(--rose); font-style: normal; }
+	.start-screen__copy { max-width: 360px; margin: 1.5rem 0 0; color: var(--ink-soft); font: 400 .95rem/1.7 var(--sans); }
+
+	.start-screen__button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 1.25rem;
+		min-width: 205px;
+		min-height: 56px;
+		margin-top: clamp(1.7rem, 4vh, 2.5rem);
+		padding: .9rem 1.3rem;
+		border: 1px solid var(--wine-deep);
+		background: var(--wine-deep);
+		color: var(--cream);
+		font: 700 .72rem/1 var(--sans);
+		letter-spacing: .16em;
+		text-transform: uppercase;
+		cursor: pointer;
+		transition: background-color 220ms ease, color 220ms ease, transform 220ms ease;
+	}
+	.start-screen__button svg { width: 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; transition: transform 220ms ease; }
+	.start-screen__button:hover { transform: translateY(-3px); background: transparent; color: var(--wine-deep); }
+	.start-screen__button:hover svg { transform: translateX(3px); }
+	.start-screen__button:focus-visible { outline: 3px solid var(--rose); outline-offset: 5px; }
+	.start-screen__button:disabled { cursor: wait; }
+	.start-screen__note { margin-top: clamp(2.5rem, 7vh, 4.5rem); color: var(--wine-soft); font-size: .55rem; }
+
+	@media (max-width: 520px) {
+		.start-screen h1 { font-size: clamp(3.6rem, 17vw, 5.2rem); }
+		.start-screen__ornament { width: 85vw; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.start-screen, .start-screen__button, .start-screen__button svg { transition: none; }
+	}
+</style>

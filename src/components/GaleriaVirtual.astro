@@ -1,0 +1,87 @@
+<div class="gallery-transition-slot" data-gallery-slot>
+	<section
+		class="gallery-transition reveal"
+		id="galeria"
+		aria-label="Galería virtual de fotografías"
+		data-tone="cream"
+	>
+		<iframe
+			class="gallery-transition__frame"
+			src="/galeria.html"
+			title="Galería virtual 3D con nueve fotografías"
+			loading="lazy"
+			allow="fullscreen"
+		></iframe>
+	</section>
+</div>
+
+<script>
+	const gallerySlot = document.querySelector<HTMLElement>("[data-gallery-slot]");
+	const gallerySection = gallerySlot?.querySelector<HTMLElement>("#galeria");
+
+	if (gallerySlot && gallerySection) {
+		let expanded = false;
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				if (!entry?.rootBounds) return;
+
+				const screenOccupancy =
+					entry.intersectionRect.height / entry.rootBounds.height;
+
+				if (!expanded && screenOccupancy + 0.001 >= 0.9) {
+					expanded = true;
+					gallerySection.classList.add("is-expanded");
+				} else if (expanded && screenOccupancy <= 0.08) {
+					expanded = false;
+					gallerySection.classList.remove("is-expanded");
+				}
+			},
+			{ threshold: [0, 0.09, 1] },
+		);
+
+		observer.observe(gallerySlot);
+	}
+</script>
+
+<style>
+	.gallery-transition-slot {
+		height: 90svh;
+		min-height: min(18rem, 90svh);
+	}
+
+	.gallery-transition {
+		position: relative;
+		isolation: isolate;
+		box-sizing: border-box;
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+		background: #f3efe8;
+		transition:
+			height 800ms cubic-bezier(0.22, 1, 0.36, 1),
+			width 800ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.gallery-transition.is-expanded {
+		position: fixed;
+		z-index: 100;
+		inset: 0;
+		width: 100vw;
+		height: 100dvh;
+	}
+
+	.gallery-transition__frame {
+		position: absolute;
+		inset: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
+		border: 0;
+		background: #f3efe8;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.gallery-transition { transition: none; }
+		.gallery-transition.reveal { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+	}
+</style>

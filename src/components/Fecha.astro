@@ -1,0 +1,47 @@
+<section class="date-section" id="fecha" aria-labelledby="date-title" data-tone="cream">
+	<div class="date-stage" data-date-stage>
+		<div class="date-stage__intro reveal">
+			<p class="date-stage__eyebrow">Desde entonces hemos vivido</p>
+			<h2 class="date-stage__title" id="date-title"> 17520 HORAS JUNTOS</h2>
+		<div class="date-stage__eyebrow"> desde ese fantastico dia que dijiste "si puedes ser mi novio"</div>
+
+		</div>
+				<div class="date-card">
+			<div class="date-card__top"><span>NOV · 2024</span><span>CAPÍTULO 01</span></div>
+			<div class="date-card__calendar" role="img" aria-label="Calendario de julio de 2027 con la fecha por confirmar resaltada">
+				<div class="date-card__weekday">LUN</div><div class="date-card__weekday">MAR</div><div class="date-card__weekday">MIÉ</div><div class="date-card__weekday">JUE</div><div class="date-card__weekday">VIE</div><div class="date-card__weekday">SÁB</div><div class="date-card__weekday">DOM</div>
+				<div class="date-card__day date-card__day--muted">23</div><div class="date-card__day">24</div><div class="date-card__day">16</div><div class="date-card__day">25</div><div class="date-card__day date-card__day--chosen"><span data-date-number>26</span><svg data-date-circle viewBox="0 0 100 100" aria-hidden="true"><path d="M50 7C77 5 96 23 94 51c-2 27-20 43-46 42C20 92 4 76 6 49 7 23 25 9 50 7Z" /></svg></div><div class="date-card__day">27</div><div class="date-card__day">28</div>
+			</div>
+
+		</div>
+		<div class="date-stage__note"><span aria-hidden="true">✳</span> y sigo pensado que eres lo mejor que me ha pasado</div>
+	</div>
+	<svg class="torn-divider" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+		<path fill="var(--wine)" d="M0 44 31 35 59 49 84 42 112 53 143 34 173 40 199 30 227 43 255 37 284 50 312 33 341 41 369 27 396 39 424 35 452 52 481 38 510 45 538 31 567 42 594 33 622 48 651 36 680 43 709 30 737 41 765 35 793 50 821 38 850 44 878 29 907 37 935 51 964 42 992 49 1020 34 1049 41 1077 28 1105 40 1134 46 1162 33 1190 50 1219 43 1247 55 1275 37 1304 44 1332 29 1361 38 1389 34 1417 48 1440 39V100H0Z" />
+	</svg>
+</section>
+
+<style>
+	.date-section { position: relative; overflow: clip; padding: 74px 22px; background: var(--cream); color: var(--wine); }
+	.date-stage { display: flex; min-height: 660px; flex-direction: column; justify-content: center; align-items: center; width: min(100%, 950px); margin: auto; text-align: center; }
+	.date-stage__eyebrow { margin: 0 0 12px; color: var(--wine-soft); font: 500 19px var(--sans); letter-spacing: .18em; }
+	.date-stage__title { margin: 0 0 31px; font: 400 clamp(58px, 14vw, 102px)/.9 var(--script); }
+	.date-stage__title em { color: var(--rose); font-weight: 400; }
+	.date-card { position: relative; width: min(100%, 630px); padding: clamp(19px, 5vw, 38px); border: 1px solid rgba(112, 18, 39, .45); background: rgba(255, 253, 248, .43); box-shadow: 12px 14px 0 rgba(112, 18, 39, .055); }
+	.date-card::before, .date-card::after { content: ""; position: absolute; top: -7px; width: 1px; height: 14px; background: var(--wine); }
+	.date-card::before { left: 18%; } .date-card::after { right: 18%; }
+	.date-card__top, .date-card__bottom { display: flex; justify-content: space-between; color: var(--wine-soft); font: 500 9px var(--sans); letter-spacing: .15em; }
+	.date-card__calendar { display: grid; grid-template-columns: repeat(7, 1fr); margin: 24px 0; border-top: 1px solid rgba(112, 18, 39, .5); border-bottom: 1px solid rgba(112, 18, 39, .5); }
+	.date-card__weekday { padding: 13px 0; border-bottom: 1px solid rgba(112, 18, 39, .5); color: var(--wine); font: 500 9px var(--sans); letter-spacing: .08em; }
+	.date-card__day { position: relative; display: grid; min-height: 72px; place-items: center; color: var(--wine); font: 400 clamp(21px, 5vw, 33px) var(--script); }
+	.date-card__day--muted { color: rgba(112, 18, 39, .35); }
+	.date-card__day--chosen { z-index: 0; color: var(--wine); }
+	.date-card__day--chosen span { position: relative; z-index: 1; }
+	.date-card__day--chosen svg { position: absolute; inset: 8% 8%; width: 84%; height: 84%; overflow: visible; transform: rotate(-10deg); }
+	.date-card__day--chosen path { fill: none; stroke: var(--rose); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 290; stroke-dashoffset: 290; }
+	.date-card__bottom { justify-content: center; gap: 25px; }
+	.date-stage__note { display: flex; align-items: center; gap: 8px; margin-top: 27px; color: var(--wine-soft); font: 400 13px var(--sans); }
+	.date-stage__note span { color: var(--rose); font-size: 18px; }
+	@media (min-width: 760px) { .date-section { padding: 110px 32px; } .date-stage { min-height: 760px; } .date-card__day { min-height: 92px; } }
+	@media (max-width: 390px) { .date-card__weekday { font-size: 7px; } .date-card__day { min-height: 58px; } .date-card__bottom { gap: 12px; font-size: 8px; } }
+</style>

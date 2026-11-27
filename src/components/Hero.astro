@@ -1,0 +1,46 @@
+<section class="hero" id="inicio" aria-label="Portada de David y Karito" data-tone="cream">
+	<div class="hero__grain" aria-hidden="true"></div>
+
+	<div class="hero__portrait-stage">
+		<img
+			class="hero__portrait"
+			src="/david_karito.webp"
+			alt="David y Karito"
+			fetchpriority="high"
+		/>
+	</div>
+
+	<img class="hero__heart hero__heart--one" src="/corazon_1.webp" alt="" aria-hidden="true" />
+	<img class="hero__heart hero__heart--two" src="/corazon_2.webp" alt="" aria-hidden="true" />
+	<img class="hero__heart hero__heart--three" src="/corazon_3.webp" alt="" aria-hidden="true" />
+	<img class="hero__heart hero__heart--four" src="/corazon_4.webp" alt="" aria-hidden="true" />
+	<img class="hero__heart hero__heart--five" src="/corazon_1.webp" alt="" aria-hidden="true" />
+
+	<svg class="torn-divider" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+		<path fill="var(--wine)" d="M0 48 22 41 48 47 74 29 98 36 129 33 151 42 180 35 202 55 237 40 269 47 295 31 319 39 347 35 368 26 397 33 420 52 449 44 478 54 508 39 539 43 563 28 587 35 614 43 642 31 667 48 696 42 724 55 751 44 779 50 801 32 827 39 850 36 872 47 900 29 927 36 950 52 980 43 1007 49 1033 34 1062 41 1082 27 1105 38 1128 46 1156 35 1179 52 1208 45 1237 56 1260 39 1288 44 1312 30 1342 38 1367 33 1390 46 1415 36 1440 45V100H0Z" />
+	</svg>
+</section>
+
+<style>
+	.hero { position: relative; min-height: 100svh; min-height: 760px; overflow: hidden; display: grid; place-items: center; background: var(--cream); isolation: isolate; }
+	.hero::before { content: ""; position: absolute; z-index: -1; width: min(76vw, 800px); aspect-ratio: 1; right: -34%; top: 13%; border: 1px solid rgba(112, 18, 39, .11); border-radius: 50%; box-shadow: 0 0 0 32px rgba(112, 18, 39, .025), 0 0 0 76px rgba(112, 18, 39, .025); }
+	.hero__grain { position: absolute; inset: 0; z-index: -1; opacity: .12; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"); }
+	.hero__portrait-stage { position: relative; z-index: 1; display: grid; place-items: center; width: min(88vw, 760px); height: min(84svh, 820px); }
+	.hero__portrait {
+  display: block;
+  width: min(90vw, 500px); /* tamaño: ajusta el máximo de 700px */
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+  object-fit: contain;
+  transform: translate(0, 20px); /* posición: X, Y; positivo en Y = abajo */
+}
+	.hero__heart { position: absolute; z-index: 2; display: block; height: auto; object-fit: contain; pointer-events: none; }
+	.hero__heart--one { top: 30%; left: 25%; width: clamp(128px, 4.6vw, 62px);}
+	.hero__heart--two { top: 14%; right: 43%; width: clamp(146px, 4vw, 54px); }
+	.hero__heart--three { top: 52%; left: 20%; width: clamp(90px, 3.7vw, 48px); }
+	.hero__heart--four { right: 28%; bottom: 30%; width: clamp(130px, 5vw, 66px); }
+	.hero__heart--five { bottom: 66%; left: 64%; width: clamp(100px, 3.4vw, 44px); }
+	@media (min-width: 900px) { .hero { min-height: 900px; } }
+	@media (max-width: 520px) { .hero { min-height: 720px; } .hero__portrait-stage { width: 84vw; height: 78svh; } .hero__heart--one { top: 12%; left: 9%; } .hero__heart--two { top: 20%; right: 8%; } .hero__heart--three { top: 49%; left: 3%; } .hero__heart--four { right: 4%; bottom: 17%; } .hero__heart--five { bottom: 21%; left: 14%; } }
+</style>

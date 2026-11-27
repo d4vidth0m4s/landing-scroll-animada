@@ -1,0 +1,92 @@
+<section
+	class="schedule"
+	id="cronograma"
+	aria-labelledby="schedule-title"
+	data-tone="cream"
+	data-puzzle-section
+>
+	<div class="schedule__content">
+		<header class="schedule__header">
+			<p class="schedule__intro1">Llegaste a ocupar un lugar que ni siquiera sabía que estaba vacío</p>
+			<h2 class="schedule__title" id="schedule-title">Contigo <em>sentí</em></h2>
+			<p class="schedule__intro">que eras la pieza que me faltaba, </p>
+		</header>
+
+		<div class="schedule__puzzle" aria-label="Rompecabezas de dos piezas" data-puzzle-stage>
+			<svg
+				class="schedule__image"
+				viewBox="0 0 1136 941"
+				role="img"
+				aria-labelledby="puzzle-image-title puzzle-image-description"
+			>
+				<title id="puzzle-image-title">Nuestra historia en dos piezas</title>
+				<desc id="puzzle-image-description">Una fotografía de la pareja dividida en dos piezas de rompecabezas que se unen al desplazarse.</desc>
+				<defs>
+	<clipPath id="puzzle-left-clip" clipPathUnits="userSpaceOnUse">
+  <path d="M0 0H568V115C568 142 560 172 525 172A80 80 0 1 0 525 288C560 288 568 318 568 345V596C568 623 576 653 611 653A80 80 0 1 1 611 769C576 769 568 799 568 826V941H0Z" />
+</clipPath>
+<clipPath id="puzzle-right-clip" clipPathUnits="userSpaceOnUse">
+  <path d="M568 0H1136V941H568V826C568 799 576 769 611 769A80 80 0 1 0 611 653C576 653 568 623 568 596V345C568 318 560 288 525 288A80 80 0 1 1 525 172C560 172 568 142 568 115Z" />
+</clipPath>
+				</defs>
+				<g data-puzzle-piece="left" clip-path="url(#puzzle-left-clip)">
+					<image href="/IMG1.webp" width="1136" height="941" preserveAspectRatio="none" />
+
+				</g>
+				<g data-puzzle-piece="right" clip-path="url(#puzzle-right-clip)">
+					<image href="/IMG1.webp" width="1136" height="941" preserveAspectRatio="none" />
+
+				</g>
+			</svg>
+		</div>
+
+		<p class="schedule__complete" data-puzzle-message aria-live="polite">
+			<span class="schedule__complete-mark" aria-hidden="true">♡</span>
+			<span>la que me completa de una forma que nunca había sentido.</span>
+
+		</p>
+	</div>
+
+	<svg class="torn-divider" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+		<path fill="#F3EFE8" d="M0 48 22 41 48 47 74 29 98 36 129 33 151 42 180 35 202 55 237 40 269 47 295 31 319 39 347 35 368 26 397 33 420 52 449 44 478 54 508 39 539 43 563 28 587 35 614 43 642 31 667 48 696 42 724 55 751 44 779 50 801 32 827 39 850 36 872 47 900 29 927 36 950 52 980 43 1007 49 1033 34 1062 41 1082 27 1105 38 1128 46 1156 35 1179 52 1208 45 1237 56 1260 39 1288 44 1312 30 1342 38 1367 33 1390 46 1415 36 1440 45V100H0Z" />
+	</svg>
+</section>
+
+<style>
+	.schedule {
+		--puzzle-size: min(48svh, 430px, 82vw);
+		position: relative;
+		isolation: isolate;
+		display: grid;
+		min-height: 100svh;
+		padding: clamp(2.4rem, 6vh, 4rem) clamp(1.25rem, 6vw, 5rem) clamp(4.5rem, 8vh, 6rem);
+		place-items: center;
+		background: var(--cream);
+		color:var(--wine);
+		text-align: center;
+	}
+	.schedule__content { width: min(100%, 760px); display: flex; flex-direction: column; align-items: center; gap: clamp(.9rem, 2.2vh, 1.5rem); }
+	.schedule__header { position: relative; z-index: 1; }
+	.schedule__intro1 { margin: 30px; font: 400 clamp(14px, 7.7vw, 16px)/.98 Georgia, 'Times New Roman', serif; letter-spacing: -.045em;  }	.schedule__title { margin: 0; font: 400 clamp(2.5rem, 7vw, 5.5rem)/.9 var(--script); }
+	.schedule__title em { color: var(--rose); font-style: normal; }
+	.schedule__intro { margin: 20px; font: 400 clamp(14px, 7.7vw, 36px)/.98 Georgia, 'Times New Roman', serif; letter-spacing: -.045em;  }
+	.schedule__puzzle { position: relative; display: grid; width: var(--puzzle-size); max-width: 100%; aspect-ratio: 1136 / 941; place-items: center; }
+	.schedule__image { display: block; width: 100%; height: 100%; overflow: visible; }
+	.schedule__piece-edge { fill: none; stroke: var(--cream); stroke-width: 11; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+	.schedule__complete { display: flex; min-height: 3.5rem; max-width: 35rem; margin: 0; flex-direction: column; align-items: center; gap: .25rem; color: #F3EFE8; font: 500 clamp(.88rem, 2vw, 1rem)/1.45 var(--sans); opacity: 0; visibility: hidden; }
+	.schedule__complete span:last-child { color: var(--ink-soft); font-size: .88em; }
+	.schedule__complete-mark { color: var(--rose); font: 2.2rem/.8 var(--script); }
+	.torn-divider { bottom: -1px; }
+	@media (min-width: 760px) {
+		.schedule { --puzzle-size: min(50svh, 500px, 72vw); }
+	}
+	@media (max-height: 700px) and (min-width: 600px) {
+		.schedule { --puzzle-size: min(40svh, 360px, 66vw); padding-top: 1.2rem; padding-bottom: 3.5rem; }
+		.schedule__content { gap: .65rem; }
+		.schedule__eyebrow { margin-bottom: .3rem; }
+		.schedule__title { font-size: clamp(2.4rem, 7vh, 4rem); }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.schedule__complete { opacity: 1 !important; visibility: visible !important; }
+	}
+</style>

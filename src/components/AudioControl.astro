@@ -1,0 +1,127 @@
+<div class="audio-control-wrap">
+	<audio
+		id="background-piano"
+		src="/piano%20song.mp3"
+		preload="auto"
+		loop
+		playsinline
+	></audio>
+
+	<button
+		class="audio-control"
+		type="button"
+		data-audio-toggle
+		data-audio-state="loading"
+		aria-label="Silenciar música"
+		aria-pressed="false"
+	>
+		<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+			<path d="M4 10v4h4l5 4V6l-5 4H4Z" />
+			<path class="audio-control__wave" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12" />
+			<path class="audio-control__mute" d="m16 9 5 6m0-6-5 6" />
+		</svg>
+		<span data-audio-label>PIANO</span>
+	</button>
+</div>
+
+<script>
+	const pianoAudio = document.querySelector<HTMLAudioElement>("#background-piano");
+	const audioToggle = document.querySelector<HTMLButtonElement>("[data-audio-toggle]");
+	const audioLabel = audioToggle?.querySelector<HTMLElement>("[data-audio-label]");
+
+	if (pianoAudio && audioToggle && audioLabel) {
+		const updateAudioControl = () => {
+			const state = pianoAudio.paused
+				? "paused"
+				: pianoAudio.muted
+					? "muted"
+					: "playing";
+
+			audioToggle.dataset.audioState = state;
+			audioToggle.setAttribute("aria-pressed", String(state === "muted"));
+			audioToggle.setAttribute(
+				"aria-label",
+				state === "paused"
+					? "Reproducir música"
+					: state === "muted"
+						? "Activar música"
+						: "Silenciar música",
+			);
+			audioLabel.textContent = state === "paused" ? "ACTIVAR" : state === "muted" ? "MUTED" : "MUTE";
+		};
+
+		const playWithSound = () => {
+			pianoAudio.muted = false;
+			pianoAudio.play().then(updateAudioControl).catch(updateAudioControl);
+		};
+
+		pianoAudio.volume = 0.35;
+		pianoAudio.addEventListener("play", updateAudioControl);
+		pianoAudio.addEventListener("pause", updateAudioControl);
+		pianoAudio.addEventListener("volumechange", updateAudioControl);
+
+		audioToggle.addEventListener("click", () => {
+			if (pianoAudio.paused) {
+				playWithSound();
+				return;
+			}
+
+			pianoAudio.muted = !pianoAudio.muted;
+			updateAudioControl();
+		});
+	}
+</script>
+
+<style>
+	.audio-control {
+		position: fixed;
+		z-index: 110;
+		right: 1rem;
+		bottom: 1rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		min-height: 44px;
+		padding: 0.75rem 0.9rem;
+		border: 1px solid #c7ff00;
+		border-radius: 3px;
+		background: #171717;
+		color: #c7ff00;
+		box-shadow: 4px 4px 0 #ff5b35;
+		font: 800 0.65rem/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+		letter-spacing: 0.14em;
+		cursor: pointer;
+		transition: transform 180ms ease, box-shadow 180ms ease;
+	}
+
+	.audio-control:hover {
+		transform: translate(-2px, -2px);
+		box-shadow: 6px 6px 0 #ff5b35;
+	}
+
+	.audio-control:focus-visible {
+		outline: 3px solid #fff;
+		outline-offset: 4px;
+	}
+
+	.audio-control svg {
+		width: 18px;
+		height: 18px;
+		fill: none;
+		stroke: currentColor;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 1.8;
+	}
+
+	.audio-control svg path:first-child { fill: currentColor; stroke: none; }
+	.audio-control__mute { display: none; }
+	.audio-control[data-audio-state="muted"] .audio-control__wave,
+	.audio-control[data-audio-state="paused"] .audio-control__wave { display: none; }
+	.audio-control[data-audio-state="muted"] .audio-control__mute,
+	.audio-control[data-audio-state="paused"] .audio-control__mute { display: block; }
+
+	@media (prefers-reduced-motion: reduce) {
+		.audio-control { transition: none; }
+	}
+</style>

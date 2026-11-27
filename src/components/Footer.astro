@@ -1,0 +1,26 @@
+<footer class="closing" id="cierre" data-tone="wine">
+	<div class="closing__content">
+		<p class="closing__eyebrow reveal">LO MÁS IMPORTANTE</p>
+		<h2 class="closing__title reveal">Es compartirlo<br /><em>contigo</em></h2>
+		<p class="closing__copy reveal">Guarda este día. Muy pronto llegará la invitación completa con todos los detalles.</p>
+	<div class="closing__heart reveal" aria-hidden="true"><svg viewBox="0 0 100 90" fill="none"><path d="M50 82C39 70 8 48 8 27 8 8 31 2 50 22 69 2 92 8 92 27c0 21-31 43-42 55Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+		<a class="closing__top" href="#inicio">Volver al principio <span aria-hidden="true">↑</span></a>
+	</div>
+	<div class="closing__bottom"><span>NOMBRE & NOMBRE</span><span>HECHO CON AMOR · 2027</span></div>
+</footer>
+
+<style>
+	.closing { position: relative; overflow: hidden; min-height: 570px; display: flex; flex-direction: column; justify-content: center; padding: 90px 22px 28px; background: var(--wine); color: var(--cream); text-align: center; }
+	.closing::before { content: ""; position: absolute; top: -150px; left: 50%; width: 390px; height: 390px; border: 1px solid rgba(246, 239, 225, .12); border-radius: 50%; box-shadow: 0 0 0 30px rgba(246, 239, 225, .02), 0 0 0 70px rgba(246, 239, 225, .02); transform: translateX(-50%); }
+	.closing__content { position: relative; width: min(100%, 700px); margin: auto; }
+	.closing__eyebrow { margin: 0 0 16px; color: var(--cream-muted); font: 500 9px var(--sans); letter-spacing: .2em; }
+	.closing__title { margin: 0; font: 400 clamp(68px, 16vw, 128px)/.82 var(--script); }
+	.closing__title em { color: var(--blush); font-weight: 400; }
+	.closing__copy { max-width: 380px; margin: 23px auto 0; color: var(--cream-muted); font: 400 14px/1.8 var(--sans); }
+	.closing__heart { width: 54px; margin: 27px auto 10px; color: var(--blush); }
+	.closing__top { display: inline-flex; gap: 17px; align-items: center; margin-top: 12px; color: var(--cream); font: 500 9px var(--sans); letter-spacing: .15em; text-decoration: none; text-transform: uppercase; }
+	.closing__top span { font-size: 17px; transition: transform .2s ease; }
+	.closing__top:hover span { transform: translateY(-4px); }
+	.closing__bottom { display: flex; justify-content: space-between; gap: 16px; width: min(100%, 1280px); margin: auto auto 0; padding-top: 25px; border-top: 1px solid rgba(246, 239, 225, .25); color: var(--cream-muted); font: 500 8px var(--sans); letter-spacing: .15em; }
+	@media (max-width: 480px) { .closing__bottom { flex-direction: column; } }
+</style>
